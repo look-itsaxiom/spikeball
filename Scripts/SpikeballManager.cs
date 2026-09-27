@@ -31,6 +31,10 @@ public partial class SpikeballManager : Node2D
     public StartUI StartUI { get; private set; }
 
     private bool roundEnded = false;
+    // The ticking cue for the final seconds of a round; kept so it can be cut off if the round ends early
+    private AudioStreamPlayer lastSecondsCue;
+    private bool lastSecondsCuePlayed = false;
+    private const double LAST_SECONDS_CUE_AT = 3.0;
 
     [Signal]
     public delegate void BallPlayerChangedEventHandler();
@@ -65,6 +69,7 @@ public partial class SpikeballManager : Node2D
         PostRoundTimer.Timeout += StartPostRound;
         AddChild(PostRoundTimer);
         GD.Print("SpikeballManager ready.");
+        Audio.Instance.PlayMusic(Audio.IngameTrack);
         StartGame();
     }
 
@@ -112,12 +117,15 @@ public partial class SpikeballManager : Node2D
         StartUI.PreRoundTimerLabel.Text = "Get Ready!";
         StartUI.ListenForPreRoundTimer = true;
         PreRoundTimer.Start();
+        // Beeps land on 3, 2, 1, in step with the countdown label
+        Audio.Instance.PlaySfx(Audio.Countdown);
     }
 
     private void StartRound()
     {
         GD.Print("Starting round...");
         roundEnded = false;
+        lastSecondsCuePlayed = false;
         GD.Print("Picking new ball player...");
         // just in case
         PlayerControllers.Clear();
@@ -183,6 +191,7 @@ public partial class SpikeballManager : Node2D
         roundEnded = true;
         GD.Print($"Round ended with result: {roundResult}");
         RoundTimer.Stop();
+        if (IsInstanceValid(lastSecondsCue)) lastSecondsCue.Stop();
         GD.Print("Calculating scores...");
         var playerId = GetBallPlayer().Id;
         if (roundResult == RoundResult.BallScored)
@@ -212,7 +221,32 @@ public partial class SpikeballManager : Node2D
             GD.Print($"Player {score.Key}: {score.Value}");
         }
         ClearPlayerControllers();
-        StartGame();
+
+        int winnerId = PlayerScores.MaxBy(score => score.Value).Key;
+        StartUI.ListenForPreRoundTimer = false;
+        StartUI.RoundTimerLabel.Visible = false;
+        StartUI.PreRoundTimerPanel.Visible = true;
+        StartUI.PreRoundTimerLabel.Visible = true;
+        StartUI.PreRoundTimerLabel.Text = $"PLAYER {winnerId} WINS!";
+        StartUI.PreRoundTimerLabel.Modulate = Players[winnerId].Color;
+
+        // Let the fanfare finish before the next match starts
+        Audio.Instance.PlaySfx(Audio.EndGameFanfare);
+        GetTree().CreateTimer(Audio.EndGameFanfare.GetLength()).Timeout += () =>
+        {
+            StartUI.PreRoundTimerLabel.Modulate = Colors.White;
+            StartGame();
+        };
+    }
+
+    public override void _Process(double delta)
+    {
+        if (!roundEnded && !lastSecondsCuePlayed && !RoundTimer.IsStopped() && RoundTimer.TimeLeft <= LAST_SECONDS_CUE_AT)
+        {
+            lastSecondsCuePlayed = true;
+            // Ticks land on 3, 2, 1 seconds left and finish as the timer hits 0
+            lastSecondsCue = Audio.Instance.PlaySfx(Audio.LastTimer);
+        }
     }
 
     private void ClearPlayerControllers()

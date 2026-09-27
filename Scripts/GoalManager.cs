@@ -46,6 +46,7 @@ public partial class GoalManager : Node2D
             if (insideRim && lastBallY < netLineY && ballY >= netLineY)
             {
                 GoalNetSprite.Play("goal");
+                Audio.Instance.PlaySfx(Audio.Goal);
                 manager.EmitSignal(SpikeballManager.SignalName.GoalScored);
             }
         }

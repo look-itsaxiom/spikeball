@@ -43,6 +43,7 @@ public partial class PlayerSelect : Control
         PlayerLanesContainer = GetNode<VBoxContainer>("PlayerColorSelect/PlayerLanes");
 
         InitializeColorOptions();
+        Audio.Instance.PlayMusic(Audio.MenuTrack);
 
         JoinBanner.Visible = true;
         Timer joinBannerTimer = new Timer();
@@ -116,6 +117,7 @@ public partial class PlayerSelect : Control
         if (everyoneReady)
         {
             GD.Print("All players ready, starting game.");
+            Audio.Instance.PlaySfx(Audio.MenuConfirm);
             // Deferred: we're inside an input callback, don't swap scenes mid-event
             GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, "res://Scenes/Core_Spikeball.tscn");
         }

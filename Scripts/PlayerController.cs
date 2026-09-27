@@ -51,6 +51,7 @@ public partial class PlayerController : CharacterBody2D
 			if (PlayerMode == PlayerMode.Ball && InputSource.IsBoostJustPressed() && boostCooldownTimer <= 0.0f)
 			{
 				isBoosting = true;
+				Audio.Instance.PlaySfx(Audio.Boost);
 				boostDirection = Velocity.Normalized();
 				boostTimer = PlayerData.BOOST_DURATION;
 				boostCooldownTimer = PlayerData.BOOST_COOLDOWN;
@@ -91,6 +92,8 @@ public partial class PlayerController : CharacterBody2D
 	{
 		if (hasExploded) return;
 		hasExploded = true;
+		// Several spikeballs pop at once when the ball scores; vary pitch so it doesn't sound like one flat blast
+		Audio.Instance.PlaySfx(Audio.Explosion, pitchVariation: 0.15f);
 		PlayerSprite.Visible = false;
 		PlayerDieEffect.Emitting = true;
 		GetParent<SpikeballManager>().EmitSignal("GoalStopped");

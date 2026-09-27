@@ -71,6 +71,7 @@ public partial class PlayerColorSelector : TextureRect
         if (Input.IsActionJustPressed($"Boost_Player{PlayerNumber}"))
         {
             isReady = !isReady;
+            Audio.Instance.PlaySfx(isReady ? Audio.ReadyUp : Audio.Unready);
             EmitSignal(SignalName.PlayerReady, PlayerNumber, isReady);
             GD.Print($"Player {PlayerNumber} is now {(isReady ? "ready" : "not ready")}.");
             if (isReady)
@@ -99,6 +100,7 @@ public partial class PlayerColorSelector : TextureRect
         };
         tween.Play();
         isMoving = true;
+        Audio.Instance.PlaySfx(Audio.SelectorMove);
         EmitSignal(SignalName.ColorSelected, PlayerNumber, (Vector2I)newPosition);
     }
 }
