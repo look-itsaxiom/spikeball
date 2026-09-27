@@ -122,6 +122,9 @@ public partial class PlayerController : CharacterBody2D
 				GetParent<SpikeballManager>().GoalScored += Explode;
 				break;
 		}
+
+		if (playerState.IsBot)
+			Speed = (int)(Speed * BotPlayerInput.SPEED_SCALE);
 	}
 
 	public override void _ExitTree()

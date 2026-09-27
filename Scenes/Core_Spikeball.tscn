@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://gl1ft6ymijup"]
+[gd_scene load_steps=22 format=3 uid="uid://gl1ft6ymijup"]
 
 [ext_resource type="Texture2D" uid="uid://bf1vf6kbqdluv" path="res://Assets/Sprites/background.png" id="1_2i0kj"]
 [ext_resource type="Script" uid="uid://dnryh36pjjiwj" path="res://Scripts/SpikeballManager.cs" id="1_m75hs"]
@@ -81,6 +81,9 @@ size = Vector2(16, 2.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2i0kj"]
 size = Vector2(41, 138)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_netbottom"]
+size = Vector2(20, 2)
+
 [sub_resource type="LabelSettings" id="LabelSettings_2i0kj"]
 font_size = 8
 
@@ -159,6 +162,14 @@ position = Vector2(1.19668, -11.4613)
 [node name="GoalNetCollider" type="CollisionShape2D" parent="GoalManager/GoalNetSprite/GoalNet"]
 position = Vector2(0.803322, 10.4613)
 shape = SubResource("RectangleShape2D_s2gis")
+
+[node name="NetBottom" type="StaticBody2D" parent="GoalManager"]
+position = Vector2(-1, 6.5)
+
+[node name="NetBottomCollider" type="CollisionShape2D" parent="GoalManager/NetBottom"]
+rotation = 3.14159
+shape = SubResource("RectangleShape2D_netbottom")
+one_way_collision = true
 
 [node name="SpikeBallBlocker" type="StaticBody2D" parent="GoalManager"]
 collision_layer = 2

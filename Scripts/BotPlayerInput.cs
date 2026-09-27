@@ -8,10 +8,12 @@ namespace Players
     public class BotPlayerInput : IPlayerInput
     {
         // --- Tuning knobs: make bots easier/harder here ---
+        // CPU move speed relative to a human in the same role. 1.0 = same speed.
+        public const float SPEED_SCALE = 0.85f;
         // How far off the ball a chasing spikeball aims (px). Bigger = sloppier chasers.
-        private const float CHASE_WOBBLE = 14f;
+        private const float CHASE_WOBBLE = 22f;
         // Chasers re-aim at where the ball WAS this often (seconds). Bigger = easier to juke.
-        private const float REACTION_TIME = 0.3f;
+        private const float REACTION_TIME = 0.5f;
         // Spikeballs closer than this push the ball bot away (px).
         private const float DANGER_RADIUS = 50f;
         // How strongly the ball bot prioritizes dodging over heading for the hoop.
