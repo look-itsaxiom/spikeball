@@ -70,9 +70,10 @@ public partial class StartUI : Control
 
         if (ListenForPreRoundTimer)
         {
-            PreRoundTimerLabel.Text = ((int)PreRoundTimer.TimeLeft).ToString();
+            // Round up so a 3s countdown reads 3, 2, 1 (in step with the countdown beeps), not 2, 1, 0
+            PreRoundTimerLabel.Text = Mathf.CeilToInt(PreRoundTimer.TimeLeft).ToString();
         }
 
-        RoundTimerLabel.Text = ((int)RoundTimer.TimeLeft).ToString();
+        RoundTimerLabel.Text = Mathf.CeilToInt(RoundTimer.TimeLeft).ToString();
     }
 }

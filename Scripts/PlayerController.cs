@@ -17,6 +17,8 @@ public partial class PlayerController : CharacterBody2D
 	[Export]
 	public int PlayerId;
 
+	public IPlayerInput InputSource;
+
 	private bool hasExploded = false;
 	private bool isBoosting = false;
 	private Vector2 boostDirection;
@@ -45,11 +47,8 @@ public partial class PlayerController : CharacterBody2D
 		}
 		else
 		{
-			Vector2 velocity = Velocity;
-			velocity.X = Input.GetActionStrength($"Move_Player{PlayerId}_Right") - Input.GetActionStrength($"Move_Player{PlayerId}_Left");
-			velocity.Y = Input.GetActionStrength($"Move_Player{PlayerId}_Down") - Input.GetActionStrength($"Move_Player{PlayerId}_Up");
-			Velocity = velocity.Normalized() * Speed;
-			if (PlayerMode == PlayerMode.Ball && Input.IsActionJustPressed($"Boost_Player{PlayerId}") && boostCooldownTimer <= 0.0f)
+			Velocity = InputSource.GetMoveDirection().Normalized() * Speed;
+			if (PlayerMode == PlayerMode.Ball && InputSource.IsBoostJustPressed() && boostCooldownTimer <= 0.0f)
 			{
 				isBoosting = true;
 				boostDirection = Velocity.Normalized();
@@ -101,6 +100,7 @@ public partial class PlayerController : CharacterBody2D
 	{
 		PlayerId = playerState.Id;
 		PlayerMode = playerState.Mode;
+		InputSource = new ActionPlayerInput(PlayerId);
 		PlayerSprite = GetNode<Sprite2D>("PlayerSprite");
 		PlayerDieEffect = GetNode<CpuParticles2D>("PlayerDieEffect");
 		Color color = playerState.Color;

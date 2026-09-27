@@ -7,6 +7,9 @@ using System.Linq;
 public partial class PlayerRegistrar : Node
 {
     public static PlayerRegistrar Instance { get; private set; }
+    // Keyboard events report device 0, same as the first controller, so the keyboard
+    // gets a fake device id that can't collide with a real joypad.
+    public const int KEYBOARD_DEVICE = -2;
     public Array<PlayerRegistration> RegisteredPlayers { get; private set; } = new Array<PlayerRegistration>();
     public Array<string> ActionNames { get; private set; } = new Array<string>
     {
@@ -107,6 +110,12 @@ public partial class PlayerRegistrar : Node
 
     private void AddActionEvent(string actionName, string uniqueActionName, int deviceId)
     {
+        if (deviceId == KEYBOARD_DEVICE)
+        {
+            AddKeyboardActionEvent(actionName, uniqueActionName);
+            return;
+        }
+
         switch (actionName)
         {
             case "Move_Player{Id}_Up":
@@ -127,6 +136,24 @@ public partial class PlayerRegistrar : Node
         }
 
         GD.Print($"Added action: {uniqueActionName} for device {deviceId}");
+    }
+
+    private void AddKeyboardActionEvent(string actionName, string uniqueActionName)
+    {
+        Key key = actionName switch
+        {
+            "Move_Player{Id}_Up" => Key.W,
+            "Move_Player{Id}_Down" => Key.S,
+            "Move_Player{Id}_Left" => Key.A,
+            "Move_Player{Id}_Right" => Key.D,
+            "Boost_Player{Id}" => Key.Space,
+            _ => Key.None
+        };
+        if (key == Key.None) return;
+
+        // Device -1 matches key events from any keyboard
+        InputMap.ActionAddEvent(uniqueActionName, new InputEventKey { PhysicalKeycode = key, Device = -1 });
+        GD.Print($"Added action: {uniqueActionName} for keyboard ({key})");
     }
 
     internal void SetPlayerColor(int playerNumber, Color color)

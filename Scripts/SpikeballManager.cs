@@ -78,6 +78,15 @@ public partial class SpikeballManager : Node2D
 
         var registeredPlayers = PlayerRegistrar.Instance.GetRegisteredPlayers();
 
+        // Launched straight into this scene (F6) without going through the lobby:
+        // drop in a keyboard player so there's something to test with.
+        if (registeredPlayers.Count == 0)
+        {
+            GD.Print("No registered players, adding a keyboard player for testing.");
+            var keyboardPlayer = PlayerRegistrar.Instance.RegisterDevice(PlayerRegistrar.KEYBOARD_DEVICE);
+            keyboardPlayer.Color = Colors.Orange;
+        }
+
         foreach (var playerRegistration in registeredPlayers)
         {
             Player player = new Player
@@ -221,7 +230,8 @@ public partial class SpikeballManager : Node2D
     // purely debugging input
     public override void _Input(InputEvent @event)
     {
-        if (@event.IsActionPressed("Restart_Game"))
+        // "Restart_Game" no longer exists in the InputMap, so this is a raw key check (F5)
+        if (@event is InputEventKey key && key.Pressed && !key.Echo && key.PhysicalKeycode == Key.F5)
         {
             EndRound(RoundResult.Debug);
         }

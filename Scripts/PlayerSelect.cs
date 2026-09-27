@@ -63,6 +63,11 @@ public partial class PlayerSelect : Control
                 AddPlayer(joypadButton.Device);
             }
         }
+        else if (@event is InputEventKey key && key.Pressed && !key.Echo && key.PhysicalKeycode == Key.Enter)
+        {
+            GD.Print("Enter pressed, joining with keyboard");
+            AddPlayer(PlayerRegistrar.KEYBOARD_DEVICE);
+        }
         base._Input(@event);
     }
 
