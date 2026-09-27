@@ -103,7 +103,7 @@ public partial class PlayerController : CharacterBody2D
 	{
 		PlayerId = playerState.Id;
 		PlayerMode = playerState.Mode;
-		InputSource = new ActionPlayerInput(PlayerId);
+		InputSource = playerState.IsBot ? new BotPlayerInput(this) : new ActionPlayerInput(PlayerId);
 		PlayerSprite = GetNode<Sprite2D>("PlayerSprite");
 		PlayerDieEffect = GetNode<CpuParticles2D>("PlayerDieEffect");
 		Color color = playerState.Color;

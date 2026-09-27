@@ -98,7 +98,8 @@ public partial class SpikeballManager : Node2D
             {
                 Id = playerRegistration.Id,
                 Mode = PlayerMode.Setup,
-                Color = playerRegistration.Color
+                Color = playerRegistration.Color,
+                IsBot = playerRegistration.IsBot
             };
             Players.Add(playerRegistration.Id, player);
             PlayerScores.Add(playerRegistration.Id, 0);
@@ -255,6 +256,9 @@ public partial class SpikeballManager : Node2D
         PlayerControllers.Clear();
     }
 
+
+    // True from round start until the round ends (goal, pop, or timeout)
+    public bool RoundInPlay => !roundEnded && !RoundTimer.IsStopped();
 
     // The ball's node for the current round, or null between rounds
     public PlayerController GetBallController()

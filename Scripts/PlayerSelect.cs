@@ -32,7 +32,8 @@ public partial class PlayerSelect : Control
     public Dictionary<int, Label> playerNumberLabels = new Dictionary<int, Label>();
     public Dictionary<int, Label> playerReadyLabels = new Dictionary<int, Label>();
     public Dictionary<int, bool> playerReadyStates = new Dictionary<int, bool>();
-    public const int MIN_PLAYERS = 2;
+    public const int MAX_PLAYERS = 4;
+    private bool startingGame = false;
     public PackedScene PlayerColorSelectorScene = ResourceLoader.Load<PackedScene>("res://Scenes/PlayerColorSelector.tscn");
 
     public override void _Ready()
@@ -77,6 +78,7 @@ public partial class PlayerSelect : Control
 
     public void AddPlayer(int deviceId)
     {
+        if (playerIdToLaneMap.Count >= MAX_PLAYERS) return;
         // Register device with player registrar to get player ID back
         var playerRegistration = PlayerRegistrar.Instance.RegisterDevice(deviceId);
         if (playerRegistration == null) return;
@@ -105,6 +107,24 @@ public partial class PlayerSelect : Control
         }
     }
 
+    public void AddBot()
+    {
+        if (startingGame || playerIdToLaneMap.Count >= MAX_PLAYERS) return;
+
+        // Bots take colors from the end of the list, skipping any already in use
+        var takenColors = PlayerRegistrar.Instance.GetRegisteredPlayers().Select(p => p.Color).ToList();
+        Color color = Enumerable.Reverse(ColorOptions).FirstOrDefault(c => !takenColors.Contains(c), Colors.White);
+        var bot = PlayerRegistrar.Instance.RegisterBot(color);
+
+        int laneIndex = playerIdToLaneMap.Count + 1;
+        playerIdToLaneMap[bot.Id] = PlayerLanesContainer.GetChild<Control>(laneIndex - 1);
+        playerNumberLabels[laneIndex].Text = "CPU";
+        playerNumberLabels[laneIndex].Modulate = color;
+
+        playerReadyStates[bot.Id] = true;
+        playerReadyLabels[laneIndex].Text = "READY";
+    }
+
     private void OnPlayerReady(int playerNumber, bool isReady)
     {
         playerReadyStates[playerNumber] = isReady;
@@ -113,9 +133,15 @@ public partial class PlayerSelect : Control
             readyLabel.Text = isReady ? "READY" : "";
         }
 
-        bool everyoneReady = playerReadyStates.Count >= MIN_PLAYERS && playerReadyStates.Values.All(ready => ready);
-        if (everyoneReady)
+        bool allReady = playerReadyStates.Values.All(ready => ready);
+        if (allReady && !startingGame)
         {
+            // Every empty lane gets a CPU, so a match is always 4 players
+            while (playerIdToLaneMap.Count < MAX_PLAYERS)
+            {
+                AddBot();
+            }
+            startingGame = true;
             GD.Print("All players ready, starting game.");
             Audio.Instance.PlaySfx(Audio.MenuConfirm);
             // Deferred: we're inside an input callback, don't swap scenes mid-event

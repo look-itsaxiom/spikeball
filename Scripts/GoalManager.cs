@@ -43,7 +43,8 @@ public partial class GoalManager : Node2D
             Rect2 net = NetRect();
             float netLineY = net.GetCenter().Y;
             bool insideRim = ball.GlobalPosition.X >= net.Position.X && ball.GlobalPosition.X <= net.End.X;
-            if (insideRim && lastBallY < netLineY && ballY >= netLineY)
+            // RoundInPlay: after a goal the ball keeps moving during post-round; re-crossing mustn't re-score
+            if (manager.RoundInPlay && insideRim && lastBallY < netLineY && ballY >= netLineY)
             {
                 GoalNetSprite.Play("goal");
                 Audio.Instance.PlaySfx(Audio.Goal);
@@ -55,7 +56,7 @@ public partial class GoalManager : Node2D
         lastBallY = ballY;
     }
 
-    private Rect2 NetRect()
+    public Rect2 NetRect()
     {
         Vector2 size = ((RectangleShape2D)GoalNetCollider.Shape).Size;
         return new Rect2(GoalNetCollider.GlobalPosition - size / 2, size);

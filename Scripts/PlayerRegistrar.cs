@@ -10,6 +10,8 @@ public partial class PlayerRegistrar : Node
     // Keyboard events report device 0, same as the first controller, so the keyboard
     // gets a fake device id that can't collide with a real joypad.
     public const int KEYBOARD_DEVICE = -2;
+    // Bots have no input device; they all share this marker
+    public const int BOT_DEVICE = -3;
     public Array<PlayerRegistration> RegisteredPlayers { get; private set; } = new Array<PlayerRegistration>();
     public Array<string> ActionNames { get; private set; } = new Array<string>
     {
@@ -82,6 +84,15 @@ public partial class PlayerRegistrar : Node
         RegisteredPlayers.Add(playerRegistration);
         GD.Print($"Registered new player with ID {newPlayerId} for device {deviceId}.");
         return playerRegistration;
+    }
+
+    // Bots get a player id and color like everyone else, but no InputMap actions
+    public PlayerRegistration RegisterBot(Color color)
+    {
+        var bot = new PlayerRegistration(RegisteredPlayers.Count + 1, BOT_DEVICE, color);
+        RegisteredPlayers.Add(bot);
+        GD.Print($"Registered bot as player {bot.Id}.");
+        return bot;
     }
 
     public void UnregisterDevice(int deviceId)

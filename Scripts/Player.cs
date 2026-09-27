@@ -24,6 +24,7 @@ namespace Players
 		public Color Color { get; set; }
 		public int Id { get; set; }
 		public PlayerMode Mode { get; set; }
+		public bool IsBot { get; set; }
 	}
 
 	public partial class PlayerRegistration : Resource
@@ -31,6 +32,7 @@ namespace Players
 		public Color Color { get; set; }
 		public int Id { get; set; }
 		public int Device { get; set; }
+		public bool IsBot => Device == PlayerRegistrar.BOT_DEVICE;
 		public PlayerRegistration(int id, int device, Color color)
 		{
 			Color = color;
