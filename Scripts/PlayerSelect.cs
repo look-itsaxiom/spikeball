@@ -127,6 +127,17 @@ public partial class PlayerSelect : Control
         {
             PlayerRegistrar.Instance.SetPlayerColor(playerNumber, color);
         }
+        else
+        {
+            GD.PushWarning($"No color at selector x={position.X} for Player {playerNumber}");
+        }
+    }
+
+    // Where a selector sits over a color swatch. Used for both the anchor points and
+    // the color lookup so the two always agree.
+    private static int SelectorX(Control colorOption)
+    {
+        return (int)(colorOption.Position.X + colorOption.Size.X / 2 - 8);
     }
 
 
@@ -148,7 +159,7 @@ public partial class PlayerSelect : Control
     {
         foreach (Control child in ColorOptionsContainer.GetChildren())
         {
-            colorXPositionMap.Add((int)child.Position.X, child.GetNode<ColorRect>("ColorRect").Color);
+            colorXPositionMap.Add(SelectorX(child), child.GetNode<ColorRect>("ColorRect").Color);
         }
 
         InitializePlayerLanes();
@@ -168,13 +179,11 @@ public partial class PlayerSelect : Control
                 {
                     if (child is Control colorOption)
                     {
-                        // Calculate the center of the color option horizontally
-                        float centerX = colorOption.GetPosition().X + colorOption.Size.X / 2 - 8;
                         // Center of the player lane vertically, in the lane's own coordinates
                         // (the selector is added as a child of the lane, so don't add the lane's position)
                         float centerY = playerLane.Size.Y / 2 - 8;
 
-                        Vector2I anchorPoint = new Vector2I((int)centerX, (int)centerY);
+                        Vector2I anchorPoint = new Vector2I(SelectorX(colorOption), (int)centerY);
                         GD.Print($"Anchor point for Player {i + 1}: {anchorPoint}");
                         anchorPoints.Add(anchorPoint);
                     }
