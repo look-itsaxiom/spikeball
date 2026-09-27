@@ -145,8 +145,9 @@ public partial class PlayerSelect : Control
                     {
                         // Calculate the center of the color option horizontally
                         float centerX = colorOption.GetPosition().X + colorOption.Size.X / 2 - 8;
-                        // Calculate the center of the player lane vertically
-                        float centerY = playerLane.GetPosition().Y + playerLane.Size.Y / 2 - 8;
+                        // Center of the player lane vertically, in the lane's own coordinates
+                        // (the selector is added as a child of the lane, so don't add the lane's position)
+                        float centerY = playerLane.Size.Y / 2 - 8;
 
                         Vector2I anchorPoint = new Vector2I((int)centerX, (int)centerY);
                         GD.Print($"Anchor point for Player {i + 1}: {anchorPoint}");
