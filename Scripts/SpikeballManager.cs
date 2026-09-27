@@ -222,6 +222,12 @@ public partial class SpikeballManager : Node2D
     }
 
 
+    // The ball's node for the current round, or null between rounds
+    public PlayerController GetBallController()
+    {
+        return PlayerControllers.Values.FirstOrDefault(pc => IsInstanceValid(pc) && pc.PlayerMode == PlayerMode.Ball);
+    }
+
     public Player GetBallPlayer()
     {
         GD.Print("Getting ball player...");
