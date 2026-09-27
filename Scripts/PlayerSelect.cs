@@ -1,6 +1,7 @@
 using Godot;
 using Godot.Collections;
 using System;
+using System.Linq;
 
 public partial class PlayerSelect : Control
 {
@@ -30,6 +31,8 @@ public partial class PlayerSelect : Control
     public Dictionary<int, Array<Vector2I>> playerLaneAnchorPoints = new Dictionary<int, Array<Vector2I>>();
     public Dictionary<int, Label> playerNumberLabels = new Dictionary<int, Label>();
     public Dictionary<int, Label> playerReadyLabels = new Dictionary<int, Label>();
+    public Dictionary<int, bool> playerReadyStates = new Dictionary<int, bool>();
+    public const int MIN_PLAYERS = 2;
     public PackedScene PlayerColorSelectorScene = ResourceLoader.Load<PackedScene>("res://Scenes/PlayerColorSelector.tscn");
 
     public override void _Ready()
@@ -93,6 +96,28 @@ public partial class PlayerSelect : Control
             playerColorSelector.InitializePlayerColorSelector(anchorPoints, playerRegistration.Id);
             playerLane.AddChild(playerColorSelector);
             playerColorSelector.ColorSelected += SetPlayerColor;
+            playerColorSelector.PlayerReady += OnPlayerReady;
+            playerReadyStates[playerRegistration.Id] = false;
+
+            // Selectors start on the first color; without this, a player who never moves stays white
+            PlayerRegistrar.Instance.SetPlayerColor(playerRegistration.Id, ColorOptions[0]);
+        }
+    }
+
+    private void OnPlayerReady(int playerNumber, bool isReady)
+    {
+        playerReadyStates[playerNumber] = isReady;
+        if (playerReadyLabels.TryGetValue(playerNumber, out var readyLabel))
+        {
+            readyLabel.Text = isReady ? "READY" : "";
+        }
+
+        bool everyoneReady = playerReadyStates.Count >= MIN_PLAYERS && playerReadyStates.Values.All(ready => ready);
+        if (everyoneReady)
+        {
+            GD.Print("All players ready, starting game.");
+            // Deferred: we're inside an input callback, don't swap scenes mid-event
+            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, "res://Scenes/Core_Spikeball.tscn");
         }
     }
 

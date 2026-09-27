@@ -132,8 +132,9 @@ public partial class SpikeballManager : Node2D
         PlayerControllers.Add(roundBallPlayer.Id, ballPlayer);
         Marker2D ballSpawn = parentNode.GetNode<Marker2D>("SpawnPoints/Ball");
 
-        ballPlayer.InitPlayerState(roundBallPlayer);
+        // Add to the tree before init: InitPlayerState reaches the manager via GetParent()
         parentNode.AddChild(ballPlayer);
+        ballPlayer.InitPlayerState(roundBallPlayer);
         ballPlayer.GlobalPosition = ballSpawn.GlobalPosition;
         GD.Print("Ball player controller setup complete.");
         GD.Print("Setting up spike ball players...");
@@ -145,8 +146,8 @@ public partial class SpikeballManager : Node2D
             Node2D spikeBallSpawns = parentNode.GetNode<Node2D>("SpawnPoints/SpikeBalls");
             var spikeBallMarkers = spikeBallSpawns.GetChildren().OfType<Marker2D>();
             Marker2D randomSpawn = spikeBallMarkers.ElementAt(new RandomNumberGenerator().RandiRange(0, spikeBallMarkers.Count() - 1));
-            spikeBallPlayer.InitPlayerState(player);
             parentNode.AddChild(spikeBallPlayer);
+            spikeBallPlayer.InitPlayerState(player);
             spikeBallPlayer.GlobalPosition = randomSpawn.GlobalPosition;
         }
         GD.Print("Spike ball players setup complete.");
