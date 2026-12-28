@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://ccpx0462saqxv"]
+[gd_scene format=3 uid="uid://ccpx0462saqxv"]
 
 [ext_resource type="Texture2D" uid="uid://bf1vf6kbqdluv" path="res://Assets/Sprites/background.png" id="1_853f1"]
 [ext_resource type="Script" uid="uid://8nft46oyntyy" path="res://Scripts/PlayerSelect.cs" id="1_tt5f1"]
@@ -10,9 +10,9 @@
 font = ExtResource("3_8saeu")
 font_size = 8
 
-[node name="START" type="CanvasLayer"]
+[node name="START" type="CanvasLayer" unique_id=1557337193]
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1504270081]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -24,7 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_853f1")
 
-[node name="PlayerSelect" type="Control" parent="."]
+[node name="PlayerSelect" type="Control" parent="." unique_id=639886017]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,7 +35,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_tt5f1")
 
-[node name="PlayerColorSelect" type="Control" parent="PlayerSelect"]
+[node name="PlayerColorSelect" type="Control" parent="PlayerSelect" unique_id=1039100178]
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
@@ -46,7 +46,7 @@ offset_bottom = 80.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorOptions" type="HBoxContainer" parent="PlayerSelect/PlayerColorSelect"]
+[node name="ColorOptions" type="HBoxContainer" parent="PlayerSelect/PlayerColorSelect" unique_id=614746074]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,11 +56,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 1
 
-[node name="ColorOption" type="Control" parent="PlayerSelect/PlayerColorSelect/ColorOptions"]
+[node name="ColorOption" type="Control" parent="PlayerSelect/PlayerColorSelect/ColorOptions" unique_id=977847887]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect" type="ColorRect" parent="PlayerSelect/PlayerColorSelect/ColorOptions/ColorOption"]
+[node name="ColorRect" type="ColorRect" parent="PlayerSelect/PlayerColorSelect/ColorOptions/ColorOption" unique_id=1401379741]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,7 +68,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerLanes" type="VBoxContainer" parent="PlayerSelect/PlayerColorSelect"]
+[node name="PlayerLanes" type="VBoxContainer" parent="PlayerSelect/PlayerColorSelect" unique_id=243505796]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,14 +78,14 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="Player1Lane" type="ReferenceRect" parent="PlayerSelect/PlayerColorSelect/PlayerLanes"]
+[node name="Player1Lane" type="ReferenceRect" parent="PlayerSelect/PlayerColorSelect/PlayerLanes" unique_id=1633301929]
 layout_mode = 2
 size_flags_vertical = 3
 border_color = Color(0, 0, 0, 1)
 border_width = 0.5
 editor_only = false
 
-[node name="Player1LabelContainer" type="VBoxContainer" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player1Lane"]
+[node name="Player1LabelContainer" type="VBoxContainer" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player1Lane" unique_id=1462842261]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -93,7 +93,7 @@ offset_left = -28.0
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="Player1Label" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player1Lane/Player1LabelContainer"]
+[node name="Player1Label" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player1Lane/Player1LabelContainer" unique_id=407673005]
 layout_mode = 2
 size_flags_vertical = 3
 text = "P1"
@@ -101,21 +101,21 @@ label_settings = ExtResource("3_ghw46")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player1ReadyLabel" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player1Lane/Player1LabelContainer"]
+[node name="Player1ReadyLabel" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player1Lane/Player1LabelContainer" unique_id=115317072]
 layout_mode = 2
 size_flags_vertical = 3
 label_settings = ExtResource("3_ghw46")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player2Lane" type="ReferenceRect" parent="PlayerSelect/PlayerColorSelect/PlayerLanes"]
+[node name="Player2Lane" type="ReferenceRect" parent="PlayerSelect/PlayerColorSelect/PlayerLanes" unique_id=2147028579]
 layout_mode = 2
 size_flags_vertical = 3
 border_color = Color(0, 0, 0, 1)
 border_width = 0.5
 editor_only = false
 
-[node name="Player2LabelContainer" type="VBoxContainer" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player2Lane"]
+[node name="Player2LabelContainer" type="VBoxContainer" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player2Lane" unique_id=982055569]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -123,7 +123,7 @@ offset_left = -28.0
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="Player2Label" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player2Lane/Player2LabelContainer"]
+[node name="Player2Label" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player2Lane/Player2LabelContainer" unique_id=820470945]
 layout_mode = 2
 size_flags_vertical = 3
 text = "P2"
@@ -131,21 +131,21 @@ label_settings = ExtResource("3_ghw46")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player2ReadyLabel" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player2Lane/Player2LabelContainer"]
+[node name="Player2ReadyLabel" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player2Lane/Player2LabelContainer" unique_id=1362125055]
 layout_mode = 2
 size_flags_vertical = 3
 label_settings = ExtResource("3_ghw46")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player3Lane" type="ReferenceRect" parent="PlayerSelect/PlayerColorSelect/PlayerLanes"]
+[node name="Player3Lane" type="ReferenceRect" parent="PlayerSelect/PlayerColorSelect/PlayerLanes" unique_id=1769171617]
 layout_mode = 2
 size_flags_vertical = 3
 border_color = Color(0, 0, 0, 1)
 border_width = 0.5
 editor_only = false
 
-[node name="Player3LabelContainer" type="VBoxContainer" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player3Lane"]
+[node name="Player3LabelContainer" type="VBoxContainer" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player3Lane" unique_id=1069297300]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -153,7 +153,7 @@ offset_left = -28.0
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="Player3Label" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player3Lane/Player3LabelContainer"]
+[node name="Player3Label" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player3Lane/Player3LabelContainer" unique_id=359604070]
 layout_mode = 2
 size_flags_vertical = 3
 text = "P3"
@@ -161,21 +161,21 @@ label_settings = ExtResource("3_ghw46")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player3ReadyLabel" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player3Lane/Player3LabelContainer"]
+[node name="Player3ReadyLabel" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player3Lane/Player3LabelContainer" unique_id=288032918]
 layout_mode = 2
 size_flags_vertical = 3
 label_settings = ExtResource("3_ghw46")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player4Lane" type="ReferenceRect" parent="PlayerSelect/PlayerColorSelect/PlayerLanes"]
+[node name="Player4Lane" type="ReferenceRect" parent="PlayerSelect/PlayerColorSelect/PlayerLanes" unique_id=1345090068]
 layout_mode = 2
 size_flags_vertical = 3
 border_color = Color(0, 0, 0, 1)
 border_width = 0.5
 editor_only = false
 
-[node name="Player4LabelContainer" type="VBoxContainer" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player4Lane"]
+[node name="Player4LabelContainer" type="VBoxContainer" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player4Lane" unique_id=226464685]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -183,7 +183,7 @@ offset_left = -28.0
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="Player4Label" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player4Lane/Player4LabelContainer"]
+[node name="Player4Label" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player4Lane/Player4LabelContainer" unique_id=1814799943]
 layout_mode = 2
 size_flags_vertical = 3
 text = "P4"
@@ -191,14 +191,14 @@ label_settings = ExtResource("3_ghw46")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player4ReadyLabel" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player4Lane/Player4LabelContainer"]
+[node name="Player4ReadyLabel" type="Label" parent="PlayerSelect/PlayerColorSelect/PlayerLanes/Player4Lane/Player4LabelContainer" unique_id=293396929]
 layout_mode = 2
 size_flags_vertical = 3
 label_settings = ExtResource("3_ghw46")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="JoinBanner" type="Label" parent="PlayerSelect"]
+[node name="JoinBanner" type="Label" parent="PlayerSelect" unique_id=1768350240]
 layout_mode = 0
 offset_top = 25.0
 offset_right = 240.0
@@ -208,7 +208,7 @@ label_settings = SubResource("LabelSettings_8saeu")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="PlayerSelect"]
+[node name="TextureRect" type="TextureRect" parent="PlayerSelect" unique_id=1736127201]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
