@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bf1vf6kbqdluv" path="res://Assets/Sprites/background.png" id="1_853f1"]
 [ext_resource type="Script" uid="uid://8nft46oyntyy" path="res://Scripts/PlayerSelect.cs" id="1_tt5f1"]
-[ext_resource type="SystemFont" uid="uid://cipoqxrmc12nl" path="res://Assets/Resources/MenuFont.tres" id="3_8saeu"]
+[ext_resource type="FontVariation" uid="uid://cipoqxrmc12nl" path="res://Assets/Resources/MenuFont.tres" id="3_8saeu"]
 [ext_resource type="LabelSettings" uid="uid://co6q27s87jlna" path="res://Assets/Resources/PlayerLabelSettings.tres" id="3_ghw46"]
 [ext_resource type="Texture2D" uid="uid://frlo7sufabds" path="res://Assets/Sprites/logo.png" id="5_df05h"]
 

@@ -1,6 +1,6 @@
-[gd_resource type="SystemFont" format=3 uid="uid://cipoqxrmc12nl"]
+[gd_resource type="FontVariation" format=3 uid="uid://cipoqxrmc12nl"]
+
+[ext_resource type="FontFile" uid="uid://c0k26r1j5r4ox" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="1_ps2p"]
 
 [resource]
-font_names = PackedStringArray("Lucida Console")
-subpixel_positioning = 0
-oversampling = 1.4
+base_font = ExtResource("1_ps2p")
