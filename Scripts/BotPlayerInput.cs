@@ -62,7 +62,11 @@ namespace Players
             Vector2 aboveNet = new Vector2(net.GetCenter().X, net.Position.Y - APPROACH_HEIGHT);
 
             // Lined up over the hoop? Drop straight down through it. Otherwise head for the spot above it.
-            bool linedUp = Mathf.Abs(pos.X - aboveNet.X) < 3f && pos.Y < net.Position.Y;
+            // Keep dropping until the goal line (the net's center, where GoalManager counts a goal), not
+            // just the net's top edge: stopping at the top edge sent the ball back up a pixel short of
+            // scoring, and it bobbed there until the round timed out.
+            float goalLineY = net.GetCenter().Y;
+            bool linedUp = Mathf.Abs(pos.X - aboveNet.X) < 3f && pos.Y < goalLineY;
             Vector2 goal = linedUp ? Vector2.Down : (aboveNet - pos).Normalized();
 
             float delta = (float)self.GetPhysicsProcessDeltaTime();

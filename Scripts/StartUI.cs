@@ -13,8 +13,10 @@ public partial class StartUI : Control
     public bool ListenForPreRoundTimer = false;
     public Label RoundTimerLabel;
     public Dictionary<int, Label> PlayerScoreLabels = new Dictionary<int, Label>();
-    public Timer PreRoundTimer;
-    public Timer RoundTimer;
+    // Read through the manager every time: StartUI is the manager's child, so its _Ready runs
+    // before the manager's, when these timers don't exist yet. Caching them there stored null.
+    public Timer PreRoundTimer => GetParent<SpikeballManager>().PreRoundTimer;
+    public Timer RoundTimer => GetParent<SpikeballManager>().RoundTimer;
 
     public override void _Ready()
     {
@@ -22,8 +24,6 @@ public partial class StartUI : Control
         PreRoundTimerPanel = GetNode<Panel>("PreRoundTimerPanel");
         PreRoundTimerLabel = GetNode<Label>("PreRoundTimerPanel/PreRoundTimerLabel");
         RoundTimerLabel = GetNode<Label>("RoundTimerLabel");
-        PreRoundTimer = GetParent<SpikeballManager>().PreRoundTimer;
-        RoundTimer = GetParent<SpikeballManager>().RoundTimer;
     }
 
     public void CreatePlayerScoreUI(Dictionary<int, Player> players)
@@ -74,6 +74,8 @@ public partial class StartUI : Control
             PreRoundTimerLabel.Text = Mathf.CeilToInt(PreRoundTimer.TimeLeft).ToString();
         }
 
-        RoundTimerLabel.Text = Mathf.CeilToInt(RoundTimer.TimeLeft).ToString();
+        // During the pre-round countdown the round clock hasn't started: show the full round, not 0
+        double roundTimeLeft = PreRoundTimer.IsStopped() ? RoundTimer.TimeLeft : SpikeballManager.ROUND_DURATION;
+        RoundTimerLabel.Text = Mathf.CeilToInt(roundTimeLeft).ToString();
     }
 }
